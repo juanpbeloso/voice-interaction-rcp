@@ -1,0 +1,34 @@
+# Entorno Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.Python
+*.so
+
+# Secretos / local
+.env
+.env.*
+Hola.docx
+salida.txt
+
+# Pesos y caché del modelo (descargar según docs/INSTALACION.md)
+modelo/.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Salidas y subidas en runtime
+outputs/
+uploads/
+
+# Windows (ADS listados como archivos en algunos entornos)
+*Zone.Identifier
+
+# SO / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

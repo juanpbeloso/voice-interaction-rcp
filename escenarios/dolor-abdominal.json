@@ -1,0 +1,72 @@
+{
+  "id": "dolor-abdominal",
+  "nombre": "Dolor abdominal",
+  "paciente": {
+    "nombre": "Dolor abdominal"
+  },
+  "audio_referencia": {
+    "filename": "ref_dolor-abdominal.mp3",
+    "url": "/api/uploads/ref_dolor-abdominal.mp3",
+    "transcripcion": "Hola, soy una persona tranquila, directa y curiosa. Me gusta explicar las cosas con claridad, con un toque humano, natural sin vueltas innecesarias"
+  },
+  "idioma": "Spanish",
+  "dialogos": [
+    {
+      "id": "saludo",
+      "texto": "Ay enfermera, me siento muy mal.",
+      "audio_path": "/api/audio/cloned_778176e2-d16d-4aa9-8f0c-758682409d6d.wav",
+      "filename": "cloned_778176e2-d16d-4aa9-8f0c-758682409d6d.wav",
+      "keywords": [
+        "hola",
+        "buenos días",
+        "qué tal"
+      ]
+    },
+    {
+      "id": "descripcion_dolor",
+      "texto": "Tengo un dolor muy fuerte en el pecho, me aprieta algo.",
+      "audio_path": "/api/audio/cloned_75708076-17a8-48d3-9d72-ec0c8d4ecb7e.wav",
+      "filename": "cloned_75708076-17a8-48d3-9d72-ec0c8d4ecb7e.wav",
+      "keywords": [
+        "dolor",
+        "duele",
+        "qué siente",
+        "síntomas"
+      ]
+    },
+    {
+      "id": "intensidad_dolor",
+      "texto": "Del uno al diez sería un ocho, no puedo más.",
+      "audio_path": "/api/audio/cloned_3806a5ce-aacd-4565-83ae-d787b979da11.wav",
+      "filename": "cloned_3806a5ce-aacd-4565-83ae-d787b979da11.wav",
+      "keywords": [
+        "intensidad",
+        "del 1 al 10",
+        "escala"
+      ]
+    },
+    {
+      "id": "inicio_dolor",
+      "texto": "Hace como media hora, de repente.",
+      "audio_path": "/api/audio/cloned_8cc11f82-8ec1-4b95-9001-933e439e0a62.wav",
+      "filename": "cloned_8cc11f82-8ec1-4b95-9001-933e439e0a62.wav",
+      "keywords": [
+        "cuándo",
+        "desde cuándo",
+        "hace cuánto"
+      ]
+    },
+    {
+      "id": "otros_sintomas",
+      "texto": "Me falta el aire y tengo náuseas.",
+      "audio_path": "/api/audio/cloned_dfa9f68b-03be-44e9-9361-6f63f565ab23.wav",
+      "filename": "cloned_dfa9f68b-03be-44e9-9361-6f63f565ab23.wav",
+      "keywords": [
+        "otros",
+        "náuseas",
+        "ahogo",
+        "respirar"
+      ]
+    }
+  ]
+}

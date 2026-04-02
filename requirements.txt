@@ -1,0 +1,21 @@
+# ============================================
+# Qwen TTS - Solo CPU (sin GPU)
+# ============================================
+# Instalar en este orden si hay conflictos:
+#   pip install torch torchaudio
+#   pip install -r requirements.txt
+
+# PyTorch para CPU (sin CUDA)
+# No uses --index-url cu121/cu118: eso instala la versión con GPU
+torch
+torchaudio
+
+# App y TTS
+huggingface_hub
+qwen-tts
+fastapi
+uvicorn[standard]
+python-multipart
+soundfile
+numpy
+aiofiles

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de escenarios clínicos - Qwen TTS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="bg-slate-900 min-h-screen text-white font-sans">
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                Simulación de escenarios clínicos
+            </h1>
+            <p class="text-slate-400 mt-2">Pacientes virtuales con clonado de voz (Qwen TTS)</p>
+        </header>
+
+        <main class="grid md:grid-cols-2 gap-6">
+            <a href="/generador" class="block p-6 rounded-xl bg-slate-800/80 border border-slate-700 hover:border-cyan-500/50 hover:bg-slate-800 transition shadow-lg" aria-label="Ir al generador de audios del paciente">
+                <div class="text-4xl mb-4">🎙️</div>
+                <h2 class="text-xl font-semibold text-cyan-400 mb-2">Módulo 1: Generador de audios</h2>
+                <p class="text-slate-400 text-sm">Configura el paciente, sube la voz de referencia y genera los diálogos (audios) del escenario. Guarda y carga escenarios.</p>
+            </a>
+
+            <a href="/simulador" class="block p-6 rounded-xl bg-slate-800/80 border border-slate-700 hover:border-emerald-500/50 hover:bg-slate-800 transition shadow-lg" aria-label="Ir al simulador de conversación">
+                <div class="text-4xl mb-4">💬</div>
+                <h2 class="text-xl font-semibold text-emerald-400 mb-2">Módulo 2: Simulador de conversación</h2>
+                <p class="text-slate-400 text-sm">Elige un escenario y conversa con el paciente virtual. Responde por voz o texto; el paciente reproduce las respuestas pregeneradas.</p>
+            </a>
+        </main>
+
+        <div class="mt-8 text-center">
+            <a href="/clone" class="text-slate-500 hover:text-cyan-400 text-sm">Herramienta simple de clonado de voz →</a>
+        </div>
+
+        <footer class="mt-12 text-center text-slate-500 text-sm">
+            Servidor en <span id="serverStatus" class="text-slate-400">—</span>
+        </footer>
+    </div>
+    <script>
+        fetch('/api/status').then(r=>r.json()).then(d=>{ document.getElementById('serverStatus').textContent = d.status === 'online' ? '✓ Conectado' : 'Sin conexión'; }).catch(()=>{ document.getElementById('serverStatus').textContent = 'Sin conexión'; });
+    </script>
+</body>
+</html>

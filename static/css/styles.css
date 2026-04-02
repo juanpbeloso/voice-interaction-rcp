@@ -1,0 +1,41 @@
+/* Simulación clínica - estilos globales */
+:root {
+  --cyan: #22d3ee;
+  --emerald: #34d399;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.7; }
+}
+
+.audio-wave {
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+  animation: wave 0.8s ease-in-out infinite;
+}
+
+.audio-wave:nth-child(2) { animation-delay: 0.1s; }
+.audio-wave:nth-child(3) { animation-delay: 0.2s; }
+.audio-wave:nth-child(4) { animation-delay: 0.3s; }
+.audio-wave:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow,
+  .audio-wave { animation: none; }
+}

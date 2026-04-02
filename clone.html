@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen Voice Clone</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; color: #fff; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; padding: 30px 0; }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(90deg, #00d9ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        header p { color: #8892b0; font-size: 1.1rem; }
+        .card { background: rgba(255,255,255,0.05); border-radius: 15px; padding: 25px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .card h2 { font-size: 1.3rem; margin-bottom: 20px; color: #00d9ff; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #ccd6f6; font-weight: 500; }
+        .hint { font-size: 0.85rem; color: #8892b0; margin-top: 5px; }
+        input[type="text"], textarea, select { width: 100%; padding: 12px 15px; border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(0,0,0,0.3); color: #fff; font-size: 1rem; }
+        textarea { min-height: 100px; resize: vertical; }
+        .file-upload { border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; padding: 30px; text-align: center; cursor: pointer; }
+        .file-upload.has-file { border-color: #00ff88; }
+        .file-upload input { display: none; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; background: linear-gradient(90deg, #00d9ff, #00ff88); color: #1a1a2e; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .ref-audio-player-wrap { margin-top: 15px; }
+        .ref-audio-player-wrap label { font-size: 0.95rem; }
+        audio { width: 100%; margin: 10px 0; }
+        .loading { display: none; text-align: center; padding: 30px; }
+        .loading.visible { display: block; }
+        .spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.1); border-top-color: #00d9ff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .error-message { background: rgba(255,68,68,0.1); border: 1px solid #ff4444; border-radius: 8px; padding: 15px; margin-top: 15px; display: none; }
+        .error-message.visible { display: block; }
+        .result-section { display: none; }
+        .result-section.visible { display: block; }
+        footer { text-align: center; padding: 30px; color: #8892b0; }
+        footer a { color: #00d9ff; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #00d9ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Volver al inicio</a>
+        <header>
+            <h1>Qwen Voice Clone</h1>
+            <p>Clona cualquier voz con inteligencia artificial</p>
+        </header>
+        <form id="cloneForm">
+            <div class="card">
+                <h2>1. Audio de Referencia</h2>
+                <div class="form-group">
+                    <label>Sube un audio con la voz que deseas clonar</label>
+                    <div class="file-upload" id="fileUpload">
+                        <input type="file" id="audioFile" accept="audio/*" required>
+                        <p>🎤 Haz clic o arrastra un archivo de audio</p>
+                        <p class="hint">WAV, MP3 - Mínimo 3 segundos</p>
+                        <p class="file-name" id="fileName"></p>
+                    </div>
+                    <div class="ref-audio-player-wrap" id="refAudioWrap" style="display:none;">
+                        <label>Escuchar referencia</label>
+                        <audio controls id="refAudioPlayer"></audio>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="refText">Transcripción del audio</label>
+                    <textarea id="refText" placeholder="Escribe exactamente lo que se dice..." required></textarea>
+                </div>
+            </div>
+            <div class="card">
+                <h2>2. Texto a sintetizar</h2>
+                <div class="form-group">
+                    <label for="targetText">Texto que dirá la voz clonada</label>
+                    <textarea id="targetText" placeholder="Texto a generar..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="language">Idioma</label>
+                    <select id="language">
+                        <option value="Spanish">Español</option>
+                        <option value="English">Inglés</option>
+                        <option value="Chinese">Chino</option>
+                        <option value="Japanese">Japonés</option>
+                        <option value="Korean">Coreano</option>
+                        <option value="German">Alemán</option>
+                        <option value="French">Francés</option>
+                        <option value="Russian">Ruso</option>
+                        <option value="Portuguese">Portugués</option>
+                        <option value="Italian">Italiano</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn" id="submitBtn">Clonar voz</button>
+        </form>
+        <div class="loading" id="loading"><div class="spinner"></div><p>Generando...</p></div>
+        <div class="error-message" id="errorMessage"></div>
+        <div class="card result-section" id="resultSection">
+            <h2>Resultado</h2>
+            <audio controls id="resultAudio"></audio>
+            <a href="#" class="btn" id="downloadBtn" download>Descargar</a>
+        </div>
+        <footer><p>Qwen3-TTS</p></footer>
+    </div>
+    <script>
+        const form=document.getElementById('cloneForm'), fileUpload=document.getElementById('fileUpload'), audioFile=document.getElementById('audioFile'), fileName=document.getElementById('fileName'), submitBtn=document.getElementById('submitBtn'), loading=document.getElementById('loading'), errorMessage=document.getElementById('errorMessage'), resultSection=document.getElementById('resultSection'), resultAudio=document.getElementById('resultAudio'), downloadBtn=document.getElementById('downloadBtn'), refAudioWrap=document.getElementById('refAudioWrap'), refAudioPlayer=document.getElementById('refAudioPlayer');
+        let currentRefObjectUrl=null;
+        fileUpload.onclick=()=>audioFile.click();
+        audioFile.onchange=()=>{ if(currentRefObjectUrl) URL.revokeObjectURL(currentRefObjectUrl); if(audioFile.files.length){ const f=audioFile.files[0]; fileName.textContent=f.name; fileUpload.classList.add('has-file'); currentRefObjectUrl=URL.createObjectURL(f); refAudioPlayer.src=currentRefObjectUrl; refAudioWrap.style.display='block'; } else { fileName.textContent=''; fileUpload.classList.remove('has-file'); refAudioPlayer.removeAttribute('src'); refAudioWrap.style.display='none'; } };
+        form.onsubmit=async(e)=>{ e.preventDefault(); submitBtn.disabled=true; loading.classList.add('visible'); errorMessage.classList.remove('visible'); resultSection.classList.remove('visible'); try { const fd=new FormData(); fd.append('ref_audio',audioFile.files[0]); fd.append('ref_text',document.getElementById('refText').value); fd.append('target_text',document.getElementById('targetText').value); fd.append('language',document.getElementById('language').value); const r=await fetch('/api/clone',{method:'POST',body:fd}); const d=await r.json(); if(!r.ok) throw new Error(d.detail||'Error'); resultAudio.src=d.audio_url; downloadBtn.href=d.audio_url; downloadBtn.download=d.filename; resultSection.classList.add('visible'); } catch(err){ errorMessage.textContent='Error: '+err.message; errorMessage.classList.add('visible'); } finally { submitBtn.disabled=false; loading.classList.remove('visible'); } };
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Dependencias mínimas para app.py con QWEN_TTS_LITE=1 (Raspberry Pi / edge sin PyTorch)
+#   python3 -m venv venv && source venv/bin/activate
+#   pip install -r requirements-lite.txt
+
+fastapi
+uvicorn[standard]
+python-multipart

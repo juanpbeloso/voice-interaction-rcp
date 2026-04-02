@@ -1,0 +1,112 @@
+================================================================================
+         QWEN VOICE CLONE - MANUAL DE INSTALACION
+================================================================================
+
+REQUISITOS:
+- Windows 10/11
+- Python 3.10 o superior
+- GPU NVIDIA con 8GB+ VRAM (recomendado) o CPU
+
+================================================================================
+                         PASOS DE INSTALACION
+================================================================================
+
+PASO 1: Abrir terminal en la carpeta del proyecto
+-------------------------------------------------
+- Abre el Explorador de archivos
+- Navega a: C:\Users\usuario\Downloads\Qwen-voz
+- Clic derecho en un espacio vacio > "Abrir en Terminal"
+  (o escribe "cmd" en la barra de direcciones y presiona Enter)
+
+
+PASO 2: Crear entorno virtual
+-----------------------------
+Ejecuta:
+
+    python -m venv venv
+
+
+PASO 3: Activar entorno virtual
+-------------------------------
+Ejecuta:
+
+    venv\Scripts\activate
+
+(Veras "(venv)" al inicio de la linea)
+
+
+PASO 4: Instalar PyTorch CON CUDA (solo si tienes GPU NVIDIA)
+-------------------------------------------------------------
+*** SI NO TIENES GPU NVIDIA, OMITE ESTE PASO Y VE AL PASO 5 ***
+
+Ejecuta:
+
+    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+
+PASO 5: Instalar dependencias
+-----------------------------
+*** SI NO TIENES GPU: Este comando instalara PyTorch para CPU automaticamente ***
+
+Ejecuta:
+
+    pip install qwen-tts fastapi uvicorn[standard] python-multipart soundfile numpy aiofiles
+
+
+PASO 6: Iniciar la aplicacion
+-----------------------------
+Ejecuta:
+
+    python app.py
+
+
+PASO 7: Abrir en el navegador
+-----------------------------
+Abre tu navegador y ve a:
+
+    http://localhost:8000
+
+
+================================================================================
+                              USO RAPIDO
+================================================================================
+
+1. Sube un audio con la voz que quieres clonar (minimo 3 segundos)
+2. Escribe la transcripcion exacta de lo que se dice en ese audio
+3. Escribe el texto que quieres que diga la voz clonada
+4. Selecciona el idioma
+5. Clic en "Clonar Voz"
+6. Espera unos segundos y descarga el resultado
+
+
+================================================================================
+                         PROXIMAS EJECUCIONES
+================================================================================
+
+Para volver a usar la app despues de cerrarla:
+
+    cd C:\Users\usuario\Downloads\Qwen-voz
+    venv\Scripts\activate
+    python app.py
+
+O simplemente ejecuta el archivo: start.bat
+
+
+================================================================================
+                         SOLUCION DE PROBLEMAS
+================================================================================
+
+ERROR: "CUDA out of memory"
+- Cierra otras aplicaciones que usen la GPU
+- Usa textos mas cortos
+- Reinicia la aplicacion
+
+ERROR: "No module named qwen_tts"
+- Asegurate de activar el entorno: venv\Scripts\activate
+- Reinstala: pip install qwen-tts
+
+ERROR: Python no encontrado
+- Descarga Python desde: https://www.python.org/downloads/
+- Marca "Add Python to PATH" durante la instalacion
+
+================================================================================

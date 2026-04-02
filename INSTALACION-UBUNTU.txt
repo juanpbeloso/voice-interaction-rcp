@@ -1,0 +1,72 @@
+================================================================================
+         QWEN VOICE CLONE - INSTALACIÓN EN UBUNTU (solo CPU)
+================================================================================
+
+Requisitos:
+- Ubuntu (WSL o nativo)
+- Python 3.10 o superior
+- Sin GPU (usa CPU)
+
+================================================================================
+                    PASOS EN ORDEN (ejecutar en la terminal)
+================================================================================
+
+1. Ir a la carpeta del proyecto
+-------------------------------
+    cd ~/qwen-tts-v2
+
+
+2. Crear entorno virtual
+------------------------
+    python3 -m venv venv
+
+
+3. Activar el entorno virtual
+-----------------------------
+    source venv/bin/activate
+
+    (Verás "(venv)" al inicio de la línea. Siempre activa el venv antes de trabajar.)
+
+
+4. Actualizar pip (recomendado)
+-------------------------------
+    pip install --upgrade pip
+
+
+5. Instalar dependencias (CPU)
+------------------------------
+    pip install -r requirements.txt
+
+
+6. Descargar el modelo (si aún no está)
+---------------------------------------
+    Con el venv activado:
+
+    python descargar_modelo.py
+
+    Eso descarga Qwen/Qwen3-TTS-12Hz-1.7B-Base (~4.5 GB) en la carpeta "modelo".
+    O manualmente con CLI:
+
+    pip install huggingface_hub
+    huggingface-cli download Qwen/Qwen3-TTS-12Hz-1.7B-Base --local-dir modelo
+
+
+7. Iniciar la aplicación
+------------------------
+    python app.py
+
+
+8. Abrir en el navegador
+------------------------
+    http://localhost:8000
+
+
+================================================================================
+                    RESUMEN RÁPIDO (si ya tienes el venv)
+================================================================================
+
+    cd ~/qwen-tts-v2
+    source venv/bin/activate
+    python app.py
+
+================================================================================
