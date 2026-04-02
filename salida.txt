@@ -1,0 +1,24 @@
+INFO:     Started server process [524]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+============================================================
+       Qwen Voice Clone - Servidor Web
+============================================================
+
+  Si la consola se cierra al generar, revisa: /home/jpbeloso/qwen-tts-v2/error.log
+
+CONFIGURACION DEL SISTEMA:
+----------------------------------------
+  GPU: No detectada
+  Modo: CPU
+  PyTorch: 2.10.0+cu128
+
+  Modelo: /home/jpbeloso/qwen-tts-v2/modelo
+
+----------------------------------------
+  Servidor: http://localhost:8000
+  API Docs: http://localhost:8000/docs
+----------------------------------------
+
+INFO:     127.0.0.1:53326 - "GET /api/status HTTP/1.1" 200 OK

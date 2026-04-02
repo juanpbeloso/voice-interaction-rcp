@@ -9,8 +9,6 @@ __pycache__/
 # Secretos / local
 .env
 .env.*
-Hola.docx
-salida.txt
 
 # Pesos y caché del modelo (descargar según docs/INSTALACION.md)
 modelo/.cache/
